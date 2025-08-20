@@ -146,7 +146,7 @@ class BigInt
 			}
 
 		}
-		else
+		else if (value.length() > number.value.length())
 		{
 			if (isNegative())
 			{
@@ -167,11 +167,16 @@ class BigInt
 				return isNegative() ? true : false;
 
 			}
+			else if (value.at(I) < number.value.at(I))
+			{
+				return isNegative() ? false : true;
+
+			}
 		}
 	}
 	bool isGreaterThan(BigInt number)
 	{
-		return !isLessThan(number);
+		return isEqual(number) ? false : !isLessThan(number);
 
 	}
 	bool isEqual(BigInt number)
