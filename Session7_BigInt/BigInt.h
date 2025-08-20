@@ -6,16 +6,12 @@ class BigInt
 {
 	std::string value = "0";
 
-	std::string add(std::string number)
+	void equaliseLengths(std::string& number)
 	{
-		for (char& ch : number)
+		if (!isValidNumber((std::string)number))
 		{
-			if (!isdigit(ch))
-			{
-				std::cout << "This is not a valid number!" << std::endl;
-				return std::string(" ");
+			return;
 
-			}
 		}
 
 		if (value.length() > number.length())
@@ -38,6 +34,17 @@ class BigInt
 
 			}
 		}
+	}
+
+	std::string add(std::string number)
+	{
+		if (!isValidNumber((std::string)number))
+		{
+			return std::string("0");
+
+		}
+
+		equaliseLengths(number);
 
 		short remainder = 0;
 		std::string result;
@@ -84,50 +91,204 @@ class BigInt
 
 	}
 
+	/*std::string subtract(std::string number)
+	{
+		if (!isValidNumber((std::string)number))
+		{
+			return std::string("0");
+
+		}
+
+		equaliseLengths(number);
+
+
+
+	}
+	std::string subtract(int number)
+	{
+		return subtract(std::to_string(number));
+
+	}
+	std::string subtract(const char* number)
+	{
+		return subtract(std::string(number));
+
+	}*/
+
+	bool isLessThan(BigInt number)
+	{
+		if (value == number.value)
+		{
+			return false;
+
+		}
+		if (isNegative() && number.isPositive())
+		{
+			return true;
+
+		}
+		if (isPositive() && number.isNegative())
+		{
+			return false;
+
+		}
+		if (value.length() < number.value.length())
+		{
+			if (isNegative())
+			{
+				return false;
+
+			}
+			else
+			{
+				return true;
+
+			}
+
+		}
+		else
+		{
+			if (isNegative())
+			{
+				return true;
+
+			}
+			else
+			{
+				return false;
+
+			}
+		}
+
+		for (short I = 0; I < value.length(); I++)
+		{
+			if (value.at(I) > number.value.at(I))
+			{
+				return isNegative() ? true : false;
+
+			}
+		}
+	}
+	bool isGreaterThan(BigInt number)
+	{
+		return !isLessThan(number);
+
+	}
+	bool isEqual(BigInt number)
+	{
+		return value == number.value;
+
+	}
+	bool isNotEqual(BigInt number)
+	{
+		return !isEqual(number);
+
+	}
+
+	bool isValidNumber(std::string number)
+	{
+		if (number.length() >= 2)
+		{
+			if (!((isdigit(number.at(0)) && number.at(0) != '0') || number.at(0) == '-'))
+			{
+				//std::cout << "This is not a valid number!" << std::endl;
+				//std::cout << "Value Set To: 0" << std::endl;
+				return false;
+
+			}
+		}
+
+		for (short I = 1; I < number.length(); I++)
+		{
+			if (!isdigit(number.at(I)))
+			{
+				//std::cout << "This is not a valid number!" << std::endl;
+				//std::cout << "Value Set To: 0" << std::endl;
+				return false;
+
+			}
+		}
+
+		return true;
+
+	}
+
 public:
 	BigInt()
 	{
 		value = "0";
 
 	}
-	BigInt(int n)
+	BigInt(int number)
 	{
-		value = std::to_string(n);
+		value = std::to_string(number);
 
 	}
-	BigInt(std::string n)
+	BigInt(std::string number)
 	{
-		for (char& ch : n)
+		if (!isValidNumber(number))
 		{
-			if (!isdigit(ch))
-			{
-				//std::cout << "This is not a valid number!" << std::endl;
-				//std::cout << "Value Set To: 0" << std::endl;
-				return;
+			return;
 
-			}
 		}
 
 		//std::cout << "Value Was Valid!" << std::endl;
-		value = n;
+		value = number;
 
 	}
-	BigInt(const char* n)
+	BigInt(const char* number)
 	{
-		for (const char* p = n; *p != '\0'; ++p)
+		if (!isValidNumber((std::string)number))
 		{
-			if (!isdigit(*p))
-			{
-				//std::cout << "This is not a valid number!" << std::endl;
-				//std::cout << "Value Set To: 0" << std::endl;
-				return;
+			return;
 
-			}
 		}
 
 		//std::cout << "Value Was Valid!" << std::endl;
-		value = n;
+		value = number;
 		
+	}
+
+	BigInt complementNumber(short numberOfDigits = -1)
+	{
+		std::string result = "";
+		BigInt product = value;
+		short base = 10;
+
+		if (numberOfDigits < 0)
+		{
+			numberOfDigits = value.length() + 1;
+
+		}
+		if (numberOfDigits <= value.length())
+		{
+			std::cout << "Invalid Operation!" << std::endl;
+			return product;
+
+		}
+
+		for (short I = 0; I < numberOfDigits; I++)
+		{
+			result.insert(0, 1, '0');
+
+		}
+
+		result.at(0) = '1';
+		product = value = result;
+
+		return product;
+
+	}
+
+	bool isNegative()
+	{
+		return value.at(0) == '-';
+
+	}
+	bool isPositive()
+	{
+		return !isNegative();
+
 	}
 
 	friend std::ostream& operator<<(std::ostream& out, BigInt number)
@@ -171,5 +332,35 @@ public:
 
 	}
 
-};
+	bool operator==(BigInt number)
+	{
+		return isEqual(number);
 
+	}
+	bool operator!=(BigInt number)
+	{
+		return isNotEqual(number);
+
+	}
+	bool operator<(BigInt number)
+	{
+		return isLessThan(number);
+
+	}
+	bool operator<=(BigInt number)
+	{
+		return isEqual(number) || isLessThan(number);
+
+	}
+	bool operator>(BigInt number)
+	{
+		return isGreaterThan(number);
+
+	}
+	bool operator>=(BigInt number)
+	{
+		return isEqual(number) || isGreaterThan(number);
+
+	}
+
+};

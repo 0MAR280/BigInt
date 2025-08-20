@@ -6,24 +6,23 @@ using namespace std;
 
 int main()
 {
-    string S = "561";
-    BigInt I = 100;
-    int AD = 100;
-    cout << "I ==========================" << endl;
-    cout << I << " " << AD << endl;
-    cout << ++I << " " << ++AD << endl;
-    cout << I++ << " " << AD++ << endl;
-    cout << I << " " << AD << endl;
+    BigInt A = 9;
+    BigInt B = 10;
+    BigInt C = 0;
+    BigInt D = -10;
+    BigInt E = -9;
 
-    BigInt J = I;
-    cout << "J ==========================" << endl;
-    cout << J << endl;
-    cout << J + I << endl;
+    cout << (A == E) << endl;
+    cout << (A < E) << endl;
+    cout << (A <= E) << endl;
 
-    BigInt K = S;
-    cout << "K ==========================" << endl;
-    K += I;
-    cout << K << endl;
-    cout << I << endl;
+    cout << (A > C) << endl;
+    cout << (A >= C) << endl;
+    cout << (A >= D) << endl;
+    cout << (A > D) << endl;
+    cout << (A < D) << endl;
+    cout << (A <= D) << endl;
+    cout << (A == D) << endl;
+    
 
 }
