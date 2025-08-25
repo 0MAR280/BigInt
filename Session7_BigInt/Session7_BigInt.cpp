@@ -4,6 +4,39 @@
 
 using namespace std;
 
+void runMOPTest(BigInt& num1, BigInt& num2, const std::string& expectedResult, const std::string& testName) {
+    BigInt result = num1 - num2;
+    std::cout << "Test: " << testName << std::endl;
+    std::cout << "  Calculation: " << num1 << " - " << num2 << std::endl;
+    std::cout << "  Expected: " << expectedResult << std::endl;
+    std::cout << "  Result:   " << result << std::endl;
+
+    if (result == expectedResult) {
+        std::cout << "  Status: PASS" << std::endl << std::endl;
+
+    }
+    else {
+        std::cout << "  Status: FAIL" << std::endl << std::endl;
+
+    }
+}
+void runPOPTest(BigInt& num1, BigInt& num2, const std::string& expectedResult, const std::string& testName) {
+    BigInt result = num1 + num2;
+    std::cout << "Test: " << testName << std::endl;
+    std::cout << "  Calculation: " << num1 << " + " << num2 << std::endl;
+    std::cout << "  Expected: " << expectedResult << std::endl;
+    std::cout << "  Result:   " << result << std::endl;
+
+    if (result == expectedResult) {
+        std::cout << "  Status: PASS" << std::endl << std::endl;
+
+    }
+    else {
+        std::cout << "  Status: FAIL" << std::endl << std::endl;
+
+    }
+}
+
 void testEqualityOperators() {
     cout << "Running equality tests..." << endl;
 
@@ -117,12 +150,296 @@ void testEdgeCases() {
 
     cout << "Edge case tests passed!" << endl;
 }
-
-int main() {
+void runEqCoOPTests()
+{
     testEqualityOperators();
     testComparisonOperators();
     testEdgeCases();
 
-    cout << "\nAll tests passed successfully!" << endl;
+    cout << "\nAll tests passed successfully!\n" << endl;
+
+}
+
+void runMinusOPTests1()
+{
+    std::cout << "--- BigInt Subtraction Tests ---" << std::endl << std::endl;
+
+    // Test Case 1: Positive result (larger - smaller)
+    BigInt num1_1("123456789012345");
+    BigInt num1_2("12345");
+    runMOPTest(num1_1, num1_2, "123456789000000", "Positive Result");
+
+    // Test Case 2: Negative result (smaller - larger)
+    BigInt num2_1("123");
+    BigInt num2_2("456789");
+    runMOPTest(num2_1, num2_2, "-456666", "Negative Result");
+
+    // Test Case 3: Result is zero (number - itself)
+    BigInt num3_1("987654321");
+    BigInt num3_2("987654321");
+    runMOPTest(num3_1, num3_2, "0", "Result is Zero");
+
+    // Test Case 4: Involving zero
+    BigInt num4_1("0");
+    BigInt num4_2("12345");
+    runMOPTest(num4_1, num4_2, "-12345", "Subtract from Zero");
+
+    BigInt num4_3("54321");
+    BigInt num4_4("0");
+    runMOPTest(num4_3, num4_4, "54321", "Subtract Zero");
+
+    // Test Case 5: Subtracting two negative numbers
+    BigInt num5_1("-100");
+    BigInt num5_2("-50");
+    runMOPTest(num5_1, num5_2, "-50", "Negative - Negative (Result Negative)");
+
+    BigInt num5_3("-50");
+    BigInt num5_4("-100");
+    runMOPTest(num5_3, num5_4, "50", "Negative - Negative (Result Positive)");
+
+    // Test Case 6: Subtracting a negative number from a positive number
+    BigInt num6_1("1000");
+    BigInt num6_2("-500");
+    runMOPTest(num6_1, num6_2, "1500", "Positive - Negative");
+
+}
+void runMinusOPTests2()
+{
+    std::cout << "--- Advanced BigInt Subtraction Tests ---" << std::endl << std::endl;
+
+    // Test Case 1: Subtraction with extensive borrowing
+    //  - This tests your logic for handling carries across multiple digits.
+    BigInt tc1_1("1000000000000");
+    BigInt tc1_2("1");
+    runMOPTest(tc1_1, tc1_2, "999999999999", "Large-scale Borrowing");
+
+    // Test Case 2: Subtraction from a number with many zeros
+    //  - Tests borrowing when the number being subtracted from has many trailing zeros.
+    BigInt tc2_1("5000000");
+    BigInt tc2_2("456");
+    runMOPTest(tc2_1, tc2_2, "4999544", "Borrowing from Zeros");
+
+    // Test Case 3: Subtraction of a number with more digits
+    //  - This tests your handling of different lengths in a more difficult scenario.
+    BigInt tc3_1("1000");
+    BigInt tc3_2("999999");
+    runMOPTest(tc3_1, tc3_2, "-998999", "Subtraction with More Digits in Second Number");
+
+    // Test Case 4: Negative number subtraction that requires a positive result
+    //  - `(-A) - (-B) = B - A` where `B > A`
+    BigInt tc4_1("-12345");
+    BigInt tc4_2("-12300");
+    runMOPTest(tc4_1, tc4_2, "-45", "Negative - Negative (Positive Result)");
+
+    // Test Case 5: Subtracting two negative numbers, resulting in a negative number
+    //  - `(-A) - (-B) = B - A` where `A > B`
+    BigInt tc5_1("-12345");
+    BigInt tc5_2("-123000");
+    runMOPTest(tc5_1, tc5_2, "110655", "Negative - Negative (Negative Result)");
+
+    // Test Case 6: Subtracting a number from itself with a negative sign
+    //  - Tests if `-A - (-A)` correctly evaluates to `0`.
+    BigInt tc6_1("-987654321");
+    BigInt tc6_2("-987654321");
+    runMOPTest(tc6_1, tc6_2, "0", "Negative - Self");
+
+    // Test Case 7: A large number subtracted from a small negative number
+    //  - `(-A) - B = -(A + B)`
+    BigInt tc7_1("-1");
+    BigInt tc7_2("99999999");
+    runMOPTest(tc7_1, tc7_2, "-100000000", "Negative - Positive");
+
+    // Test Case 8: Zero subtracted from a negative number
+    //  - `(-A) - 0 = -A`
+    BigInt tc8_1("-555555");
+    BigInt tc8_2("0");
+    runMOPTest(tc8_1, tc8_2, "-555555", "Negative - Zero");
+}
+void runMinusOPTests3()
+{
+    std::cout << "--- Harder BigInt Subtraction Tests ---" << std::endl << std::endl;
+
+    // Test Case 1: Extreme borrowing
+    // This tests the cascading borrow effect across a long string of zeros.
+    BigInt tc1_1("100000000000000000000");
+    BigInt tc1_2("1");
+    runMOPTest(tc1_1, tc1_2, "99999999999999999999", "Extreme Borrowing");
+
+    // Test Case 2: Subtraction from zero
+    // This specifically tests the 0 - (-A) = A case, a common edge case.
+    BigInt tc2_1("0");
+    BigInt tc2_2("-9876543210");
+    runMOPTest(tc2_1, tc2_2, "9876543210", "Zero - Negative Number");
+
+    // Test Case 3: Subtracting a large number from a smaller negative number
+    // This tests (-A) - B = -(A + B)
+    BigInt tc3_1("-12345");
+    BigInt tc3_2("67890");
+    runMOPTest(tc3_1, tc3_2, "-80235", "Negative - Positive");
+
+    // Test Case 4: Long positive number subtraction
+    // Ensures correctness with very long strings that exceed `long long` limits.
+    BigInt tc4_1("987654321098765432109876543210");
+    BigInt tc4_2("123456789012345678901234567890");
+    runMOPTest(tc4_1, tc4_2, "864197532086419753208641975320", "Long Positive Subtraction");
+
+    // Test Case 5: Long negative number subtraction
+    // Tests (-A) - (-B) = B - A with very long numbers.
+    BigInt tc5_1("-999888777666555444333222111000");
+    BigInt tc5_2("-111222333444555666777888999000");
+    runMOPTest(tc5_1, tc5_2, "-888666444221999777555333112000", "Long Negative Subtraction");
+
+    // Test Case 6: Subtraction resulting in a single digit or zero from a long number
+    // Checks for correct stripping of leading zeros from the final result.
+    BigInt tc6_1("1000000000000");
+    BigInt tc6_2("999999999999");
+    runMOPTest(tc6_1, tc6_2, "1", "Result is a single digit");
+}
+void runAllMinusOPTests()
+{
+    runMinusOPTests1();
+    runMinusOPTests2();
+    runMinusOPTests3();
+
+}
+
+void runPlusOPTests1()
+{
+    std::cout << "--- BigInt Addition Tests ---" << std::endl << std::endl;
+
+    BigInt p1_a("123");
+    BigInt p1_b("456");
+    runPOPTest(p1_a, p1_b, "579", "Positive Addition (no carry)");
+
+    BigInt p2_a("987");
+    BigInt p2_b("123");
+    runPOPTest(p2_a, p2_b, "1110", "Positive Addition (with carry)");
+
+    BigInt p3_a("999");
+    BigInt p3_b("1");
+    runPOPTest(p3_a, p3_b, "1000", "Positive Addition (more digits)");
+
+    BigInt p4_a("1");
+    BigInt p4_b("999");
+    runPOPTest(p4_a, p4_b, "1000", "Positive Addition (more digits, order swapped)");
+
+    std::cout << "---------------------------------" << std::endl << std::endl;
+
+    // 2. Negative Numbers
+    BigInt n1_a("-123");
+    BigInt n1_b("-456");
+    runPOPTest(n1_a, n1_b, "-579", "Negative Addition (no carry)");
+
+    BigInt n2_a("-987");
+    BigInt n2_b("-123");
+    runPOPTest(n2_a, n2_b, "-1110", "Negative Addition (with carry)");
+
+    BigInt n3_a("-999");
+    BigInt n3_b("-1");
+    runPOPTest(n3_a, n3_b, "-1000", "Negative Addition (more digits)");
+
+    std::cout << "---------------------------------" << std::endl << std::endl;
+
+}
+void runPlusOPTests2()
+{
+    std::cout << "--- Advanced BigInt Addition Tests ---" << std::endl << std::endl;
+
+    // 3. Mixed Signs
+    BigInt m1_a("500");
+    BigInt m1_b("-200");
+    runPOPTest(m1_a, m1_b, "300", "Mixed Signs (Positive Result: |A| > |B|)");
+
+    BigInt m2_a("200");
+    BigInt m2_b("-500");
+    runPOPTest(m2_a, m2_b, "-300", "Mixed Signs (Negative Result: |B| > |A|)");
+
+    BigInt m3_a("1000");
+    BigInt m3_b("-1000");
+    runPOPTest(m3_a, m3_b, "0", "Mixed Signs (Zero Result: |A| == |B|)");
+
+    BigInt m4_a("-500");
+    BigInt m4_b("200");
+    runPOPTest(m4_a, m4_b, "-300", "Mixed Signs (Negative Result: |A| > |B|, order swapped)");
+
+    BigInt m5_a("-200");
+    BigInt m5_b("500");
+    runPOPTest(m5_a, m5_b, "300", "Mixed Signs (Positive Result: |B| > |A|, order swapped)");
+
+    std::cout << "---------------------------------" << std::endl << std::endl;
+
+}
+void runPlusOPTests3()
+{
+    std::cout << "--- Harder BigInt Addition Tests ---" << std::endl << std::endl;
+
+    // 4. Zero and Edge Cases
+    BigInt z1_a("12345");
+    BigInt z1_b("0");
+    runPOPTest(z1_a, z1_b, "12345", "Addition with zero (positive + zero)");
+
+    BigInt z2_a("0");
+    BigInt z2_b("98765");
+    runPOPTest(z2_a, z2_b, "98765", "Addition with zero (zero + positive)");
+
+    BigInt z3_a("-9876");
+    BigInt z3_b("0");
+    runPOPTest(z3_a, z3_b, "-9876", "Addition with zero (negative + zero)");
+
+    BigInt z4_a("0");
+    BigInt z4_b("-54321");
+    runPOPTest(z4_a, z4_b, "-54321", "Addition with zero (zero + negative)");
+
+    BigInt z5_a("0");
+    BigInt z5_b("0");
+    runPOPTest(z5_a, z5_b, "0", "Addition with zero (zero + zero)");
+
+    // Very large numbers
+    BigInt l1_a("987654321987654321000000000000000000000");
+    BigInt l1_b("123456789123456789000000000000000000000");
+    runPOPTest(l1_a, l1_b, "1111111111111111110000000000000000000000", "Large Number Addition");
+
+    // Different lengths
+    BigInt dl1_a("100000000000000000000");
+    BigInt dl1_b("1");
+    runPOPTest(dl1_a, dl1_b, "100000000000000000001", "Different Lengths (long + short)");
+
+    BigInt dl2_a("1");
+    BigInt dl2_b("100000000000000000000");
+    runPOPTest(dl2_a, dl2_b, "100000000000000000001", "Different Lengths (short + long)");
+
+    BigInt dl3_a("-100000000000000000000");
+    BigInt dl3_b("1");
+    runPOPTest(dl3_a, dl3_b, "-99999999999999999999", "Different Lengths (negative long + positive short)");
+
+    BigInt dl4_a("1");
+    BigInt dl4_b("-100000000000000000000");
+    runPOPTest(dl4_a, dl4_b, "-99999999999999999999", "Different Lengths (positive short + negative long)");
+
+    BigInt dl5_a("100");
+    BigInt dl5_b("-99");
+    runPOPTest(dl5_a, dl5_b, "1", "Mixed Signs (Small positive, large negative absolute diff)");
+
+    BigInt dl6_a("99");
+    BigInt dl6_b("-100");
+    runPOPTest(dl6_a, dl6_b, "-1", "Mixed Signs (Small negative, large positive absolute diff)");
+
+    std::cout << "---------------------------------" << std::endl << std::endl;
+
+}
+void runAllPlusOPTests()
+{
+    runPlusOPTests1();
+    runPlusOPTests2();
+    runPlusOPTests3();
+
+}
+
+int main() {
+    //runEqCoOPTests();
+    //runAllMinusOPTests();
+    //runAllPlusOPTests();
+
     return 0;
+
 }
