@@ -121,7 +121,7 @@ class BigInt
 		}
 	}
 
-	char getLeadingDigit()
+	const char getLeadingDigit()
 	{
 		if (this->value.at(0) != '-')
 		{
@@ -137,20 +137,20 @@ class BigInt
 
 	BigInt add(BigInt number)
 	{
-		bool wasThisNegative = this->isNegative();
-		bool wasOtherNegative = number.isNegative();
+		BigInt temp = 0;
 
-		this->makePositive();
+		temp = this->value;
+		temp.makePositive();
 		number.makePositive();
 
-		equaliseLengths(number);
+		temp.equaliseLengths(number);
 
 		short remainder = 0;
 		std::string result;
 
-		for (int I = this->len() - 1; I >= 0; I--)
+		for (int I = temp.len() - 1; I >= 0; I--)
 		{
-			short num1 = this->value.at(I) - '0';
+			short num1 = temp.value.at(I) - '0';
 			short num2 = number.value.at(I) - '0';
 			short sum = num1 + num2 + remainder;
 
@@ -173,17 +173,6 @@ class BigInt
 		if (remainder)
 		{
 			result.insert(0, 1, '1');
-
-		}
-
-		if (wasThisNegative)
-		{
-			this->makeNegative();
-
-		}
-		if (wasOtherNegative)
-		{
-			number.makeNegative();
 
 		}
 
@@ -221,9 +210,6 @@ class BigInt
 			return temp;
 
 		}
-
-		bool wasThisNegative = this->isNegative();
-		bool wasOtherNegative = number.isNegative();
 
 		temp = this->value;
 		temp.makePositive();
@@ -280,7 +266,7 @@ class BigInt
 
 	}
 
-	bool isLessThan(BigInt number)
+	const bool isLessThan(BigInt number)
 	{
 		if (this->value == number.value)
 		{
@@ -339,17 +325,17 @@ class BigInt
 			}
 		}
 	}
-	bool isGreaterThan(BigInt number)
+	const bool isGreaterThan(BigInt number)
 	{
 		return this->isEqual(number) ? false : !this->isLessThan(number);
 
 	}
-	bool isEqual(BigInt number)
+	const bool isEqual(BigInt number)
 	{
 		return this->value == number.value;
 
 	}
-	bool isNotEqual(BigInt number)
+	const bool isNotEqual(BigInt number)
 	{
 		return !this->isEqual(number);
 
@@ -445,7 +431,7 @@ public:
 		
 	}
 
-	BigInt getComplementryNumber(short numberOfDigits = -1, bool abort = false)
+	const BigInt getComplementryNumber(short numberOfDigits = -1, bool abort = false)
 	{
 		bool wasNegative = this->isNegative();
 		BigInt temp = this->value;
@@ -552,7 +538,7 @@ public:
 
 	}
 
-	BigInt getPositive()
+	const BigInt getPositive()
 	{
 		BigInt result = this->value;
 
@@ -561,7 +547,7 @@ public:
 		return result;
 
 	}
-	BigInt getNegative()
+	const BigInt getNegative()
 	{
 		BigInt result = this->value;
 
@@ -571,12 +557,12 @@ public:
 
 	}
 
-	bool isNegative()
+	const bool isNegative()
 	{
 		return this->value.at(0) == '-';
 
 	}
-	bool isPositive()
+	const bool isPositive()
 	{
 		return !this->isNegative();
 
@@ -761,12 +747,12 @@ public:
 
 	}
 
-	int len()
+	const int len()
 	{
 		return (int) this->value.length();
 
 	}
-	int rlen()
+	const int rlen()
 	{
 		return this->len() - this->isNegative() ? 1 : 0;
 
