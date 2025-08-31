@@ -49,6 +49,19 @@ class BigInt
 			}
 		}
 	}
+	void flipSign()
+	{
+		if (this->isNegative())
+		{
+			this->makePositive();
+
+		}
+		else
+		{
+			this->makeNegative();
+
+		}
+	}
 
 	void equaliseLengths(BigInt& number)
 	{
@@ -263,6 +276,82 @@ class BigInt
 		BigInt result = number;
 
 		return subtract(result);
+
+	}
+
+	BigInt multiply(BigInt number)
+	{
+		BigInt temp = 0;
+		temp = this->value;
+		temp.makePositive();
+
+		number.makePositive();
+
+		BigInt result;
+		int zeros = 0;
+
+		for (int I = number.len() - 1; I >= 0; I--, zeros++)
+		{
+			short num1 = number.value.at(I) - '0';
+			short num2;
+			short sum = 0;
+			short remainder = 0;
+
+			std::string tempResult(zeros, '0');
+
+			for (int K = temp.len() - 1; K >= 0; K--)
+			{
+				num2 = temp.value.at(K) - '0';
+				sum = num1 * num2 + remainder;
+
+				if (sum >= 10)
+				{
+					remainder = (sum - (sum % 10)) / 10;
+
+				}
+				else
+				{
+					remainder = 0;
+
+				}
+
+				char tempRes = sum % 10;
+				tempResult.insert(0, 1, tempRes + '0');
+
+			}
+
+			if (remainder)
+			{
+				tempResult.insert(0, 1, remainder + '0');
+
+			}
+
+			result += tempResult;
+
+		}
+
+		return result;
+
+	}
+	BigInt multiply(std::string number)
+	{
+		BigInt result = number;
+
+		return multiply(result);
+
+	}
+	BigInt multiply(int number)
+	{
+		BigInt result = number;
+
+		return multiply(result);
+
+	}
+	BigInt multiply(const char* number)
+	{
+		BigInt result = number;
+
+		return multiply(result);
 
 	}
 
@@ -625,12 +714,12 @@ public:
 		{
 			BigInt positiveNumber = number.getPositive();
 
-			if (this->isEqual(positiveNumber))
+			if (*this == positiveNumber)
 			{
 				result = 0;
 
 			}
-			else if (this->isGreaterThan(positiveNumber))
+			else if (*this > positiveNumber)
 			{
 				result = this->subtract(positiveNumber);
 				result.makePositive();
@@ -647,12 +736,12 @@ public:
 		{
 			BigInt positiveNumber = this->getPositive();
 
-			if (number.isEqual(positiveNumber))
+			if (number == positiveNumber)
 			{
 				result = 0;
 
 			}
-			else if (positiveNumber.isGreaterThan(number))
+			else if (positiveNumber > number)
 			{
 				result = positiveNumber.subtract(number);
 				result.makeNegative();
@@ -705,7 +794,7 @@ public:
 	{
 		BigInt result = 0;
 
-		if (this->isEqual(number))
+		if (*this == number)
 		{
 			return result;
 
@@ -718,7 +807,7 @@ public:
 		}
 		else if (this->isNegative() && number.isNegative())
 		{
-			if (this->isGreaterThan(number))
+			if (*this > number)
 			{
 				result = number.subtract(this->value);
 				result.makePositive();
@@ -746,6 +835,134 @@ public:
 		return result;
 
 	}
+
+	BigInt operator*=(BigInt number)
+	{
+		BigInt result = this->value;
+
+		result = result * number;
+		this->value = result.value;
+
+		return result;
+
+	}
+	BigInt operator*(BigInt number)
+	{
+		BigInt result = 0;
+		bool isResultNegative = false;
+
+		if (this->isNegative())
+		{
+			isResultNegative = !isResultNegative;
+
+		}
+		if (number.isNegative())
+		{
+			isResultNegative = !isResultNegative;
+
+		}
+
+		if (*this == 0 || number == 0)
+		{
+			return result;
+
+		}
+		else if (*this == 1)
+		{
+			result = number;
+			return result;
+
+		}
+		else if (*this == -1)
+		{
+			result = number;
+			result.flipSign();
+
+			return result;
+
+		}
+		else if (number == 1)
+		{
+			result = this->value;
+			return result;
+
+		}
+		else if (number == -1)
+		{
+			result = this->value;
+			result.flipSign();
+
+			return result;
+
+		}
+
+		result = this->multiply(number);
+
+		if (isResultNegative)
+		{
+			result.makeNegative();
+
+		}
+
+		return result;
+
+	}
+
+	/*BigInt operator/=(BigInt number)
+	{
+		BigInt result = this->value;
+
+		result = result / number;
+		this->value = result.value;
+
+		return result;
+
+	}
+	BigInt operator/(BigInt number)
+	{
+		BigInt result = 0;
+		bool isResultNegative = false;
+
+		if (this->isNegative())
+		{
+			isResultNegative = !isResultNegative;
+
+		}
+		if (number.isNegative())
+		{
+			isResultNegative = !isResultNegative;
+
+		}
+
+		if (*this == 0 || number == 0)
+		{
+			return result;
+
+		}
+		else if (*this == 1)
+		{
+			result = number;
+			return result;
+
+		}
+		else if (number == 1)
+		{
+			result = this->value;
+			return result;
+
+		}
+
+		result = this->multiply(number);
+
+		if (isResultNegative)
+		{
+			result.makeNegative();
+
+		}
+
+		return result;
+
+	}*/
 
 	const int len()
 	{

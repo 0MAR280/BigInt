@@ -36,6 +36,38 @@ void runPOPTest(BigInt& num1, BigInt& num2, const std::string& expectedResult, c
 
     }
 }
+void runMUOPTest(BigInt& num1, BigInt& num2, const std::string& expectedResult, const std::string& testName) {
+    BigInt result = num1 * num2;
+    std::cout << "Test: " << testName << std::endl;
+    std::cout << "  Calculation: " << num1 << " * " << num2 << std::endl;
+    std::cout << "  Expected: " << expectedResult << std::endl;
+    std::cout << "  Result:   " << result << std::endl;
+
+    if (result == expectedResult) {
+        std::cout << "  Status: PASS" << std::endl << std::endl;
+
+    }
+    else {
+        std::cout << "  Status: FAIL" << std::endl << std::endl;
+
+    }
+}
+//void runDOPTest(BigInt& num1, BigInt& num2, const std::string& expectedResult, const std::string& testName) {
+//    BigInt result = num1 / num2;
+//    std::cout << "Test: " << testName << std::endl;
+//    std::cout << "  Calculation: " << num1 << " / " << num2 << std::endl;
+//    std::cout << "  Expected: " << expectedResult << std::endl;
+//    std::cout << "  Result:   " << result << std::endl;
+//
+//    if (result == expectedResult) {
+//        std::cout << "  Status: PASS" << std::endl << std::endl;
+//
+//    }
+//    else {
+//        std::cout << "  Status: FAIL" << std::endl << std::endl;
+//
+//    }
+//}
 
 void testEqualityOperators() {
     cout << "Running equality tests..." << endl;
@@ -435,10 +467,187 @@ void runAllPlusOPTests()
 
 }
 
+void runMultiplyOPTests1() {
+    std::cout << "--- BigInt Multiplication Tests ---" << std::endl << std::endl;
+
+    // Positive * Positive
+    BigInt pos1("123");
+    BigInt pos2("45");
+    runMUOPTest(pos1, pos2, "5535", "Positive * Positive");
+
+    // Positive * Negative
+    BigInt pos3("123");
+    BigInt neg1("-45");
+    runMUOPTest(pos3, neg1, "-5535", "Positive * Negative");
+
+    // Negative * Positive
+    BigInt neg2("-123");
+    BigInt pos4("45");
+    runMUOPTest(neg2, pos4, "-5535", "Negative * Positive");
+
+    // Negative * Negative
+    BigInt neg3("-123");
+    BigInt neg4("-45");
+    runMUOPTest(neg3, neg4, "5535", "Negative * Negative");
+
+    // Multiplication by Zero
+    BigInt zero("0");
+    BigInt large_pos("9876543210");
+    BigInt large_neg("-9876543210");
+    runMUOPTest(large_pos, zero, "0", "Positive * Zero");
+    runMUOPTest(zero, large_neg, "0", "Zero * Negative");
+
+    // Multiplication by One
+    BigInt one("1");
+    BigInt neg_one("-1");
+    BigInt num_p("54321");
+    BigInt num_n("-54321");
+    runMUOPTest(num_p, one, "54321", "Positive * One");
+    runMUOPTest(num_n, one, "-54321", "Negative * One");
+    runMUOPTest(num_p, neg_one, "-54321", "Positive * Negative One");
+    runMUOPTest(num_n, neg_one, "54321", "Negative * Negative One");
+
+    // Large number multiplication
+    BigInt large_num1("9876543210987654321");
+    BigInt large_num2("1234567890123456789");
+    runMUOPTest(large_num1, large_num2, "12193263113702179522374638011112635269", "Large * Large");
+
+    // Multiplication with different lengths
+    BigInt long_num("1000000000");
+    BigInt short_num("100");
+    runMUOPTest(long_num, short_num, "100000000000", "Long * Short");
+    runMUOPTest(short_num, long_num, "100000000000", "Short * Long");
+}
+void runMultipluOPTests2() {
+    std::cout << "--- Advanced BigInt Multiplication Tests ---" << std::endl << std::endl;
+
+    // Very large numbers
+    BigInt big1("123456789123456789");
+    BigInt big2("987654321987654321");
+    runMUOPTest(big1, big2, "121932631356500531347203169112635269", "Very Large * Very Large");
+
+    // Multiplying by negative large numbers
+    BigInt nbig1("-123456789123456789");
+    BigInt nbig2("987654321987654321");
+    runMUOPTest(nbig1, nbig2, "-121932631356500531347203169112635269", "Negative Large * Positive Large");
+
+    BigInt nbig3("123456789123456789");
+    BigInt nbig4("-987654321987654321");
+    runMUOPTest(nbig3, nbig4, "-121932631356500531347203169112635269", "Positive Large * Negative Large");
+
+    BigInt nbig5("-123456789123456789");
+    BigInt nbig6("-987654321987654321");
+    runMUOPTest(nbig5, nbig6, "121932631356500531347203169112635269", "Negative Large * Negative Large");
+
+    // Multiplying numbers with many zeros
+    BigInt zeros1("1000000000000000000");
+    BigInt zeros2("1000000000000000000");
+    runMUOPTest(zeros1, zeros2, "1000000000000000000000000000000000000", "Many Zeros * Many Zeros");
+
+    // Multiplying by powers of ten
+    BigInt powten1("123456789");
+    BigInt powten2("1000000");
+    runMUOPTest(powten1, powten2, "123456789000000", "Multiply by Power of Ten");
+
+    // Multiplying numbers with different lengths
+    BigInt diff1("1");
+    BigInt diff2("1000000000000000000000000000000");
+    runMUOPTest(diff1, diff2, "1000000000000000000000000000000", "Short * Long");
+
+    BigInt diff3("1000000000000000000000000000000");
+    BigInt diff4("1");
+    runMUOPTest(diff3, diff4, "1000000000000000000000000000000", "Long * Short");
+
+    // Multiplying by negative one
+    BigInt negone("-1");
+    BigInt posnum("123456789123456789123456789");
+    runMUOPTest(negone, posnum, "-123456789123456789123456789", "Negative One * Positive Large");
+
+    runMUOPTest(posnum, negone, "-123456789123456789123456789", "Positive Large * Negative One");
+
+    // Multiplying two single-digit negatives
+    BigInt negsd1("-9");
+    BigInt negsd2("-8");
+    runMUOPTest(negsd1, negsd2, "72", "Negative Single Digit * Negative Single Digit");
+
+    std::cout << "---------------------------------" << std::endl << std::endl;
+}
+void runAllMuOPTests() {
+    runMultiplyOPTests1();
+    runMultipluOPTests2();
+
+}
+
+//void runDivisionOPTests() {
+//    std::cout << "--- BigInt Division Tests ---" << std::endl << std::endl;
+//
+//    // Positive / Positive
+//    BigInt pos1("100");
+//    BigInt pos2("10");
+//    runDOPTest(pos1, pos2, "10", "Positive / Positive (no remainder)");
+//    BigInt pos3("101");
+//    BigInt pos4("10");
+//    runDOPTest(pos3, pos4, "10", "Positive / Positive (with remainder)");
+//
+//    // Positive / Negative
+//    BigInt pos5("100");
+//    BigInt neg1("-10");
+//    runDOPTest(pos5, neg1, "-10", "Positive / Negative");
+//
+//    // Negative / Positive
+//    BigInt neg2("-100");
+//    BigInt pos6("10");
+//    runDOPTest(neg2, pos6, "-10", "Negative / Positive");
+//
+//    // Negative / Negative
+//    BigInt neg3("-100");
+//    BigInt neg4("-10");
+//    runDOPTest(neg3, neg4, "10", "Negative / Negative");
+//
+//    // Division by One
+//    BigInt one("1");
+//    BigInt neg_one("-1");
+//    BigInt num_p("54321");
+//    BigInt num_n("-54321");
+//    runDOPTest(num_p, one, "54321", "Positive / One");
+//    runDOPTest(num_n, one, "-54321", "Negative / One");
+//    runDOPTest(num_p, neg_one, "-54321", "Positive / Negative One");
+//    runDOPTest(num_n, neg_one, "54321", "Negative / Negative One");
+//
+//    // Division with different lengths
+//    BigInt long_num("123456789123456789");
+//    BigInt short_num("100000");
+//    runDOPTest(long_num, short_num, "1234567891", "Long / Short");
+//
+//    // Division where quotient is zero
+//    BigInt small_num("100");
+//    BigInt large_num("10000000");
+//    runDOPTest(small_num, large_num, "0", "Small / Large");
+//
+//    // Division by zero (should handle gracefully, e.g., throw an exception)
+//    // Note: The `runDOPTest` function will likely fail here unless the `BigInt` class
+//    //       is designed to handle this. For this test, it's more about observing the behavior.
+//    BigInt zero("0");
+//    try {
+//        BigInt result = large_num / zero;
+//        std::cout << "Test: Division by Zero" << std::endl;
+//        std::cout << "  Calculation: " << large_num << " / " << zero << std::endl;
+//        std::cout << "  Result: " << result << std::endl;
+//        std::cout << "  Status: FAIL (Did not handle division by zero)" << std::endl << std::endl;
+//    }
+//    catch (const std::exception& e) {
+//        std::cout << "Test: Division by Zero" << std::endl;
+//        std::cout << "  Calculation: " << large_num << " / " << zero << std::endl;
+//        std::cout << "  Status: PASS (Caught expected exception)" << std::endl << std::endl;
+//    }
+//}
+
 int main() {
     //runEqCoOPTests();
     //runAllMinusOPTests();
     //runAllPlusOPTests();
+    runAllMuOPTests();
+    //runDivisionOPTests();
 
     return 0;
 
